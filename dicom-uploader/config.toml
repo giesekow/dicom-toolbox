@@ -1,0 +1,43 @@
+# Single-SCP legacy form is still supported, but do not combine it with
+# [[scp_server]] in the same file:
+#
+# [scp_server]
+# id = "scp_1"
+# host = "localhost"
+# port = 104
+# aet = "DCM4CHEE"
+# calling_aet = "PACS"
+
+# Multi-SCP form.
+[[scp_server]]
+id = "scp_1"
+host = "localhost"
+port = 104
+aet = "DCM4CHEE"
+calling_aet = "PACS"
+
+[[scp_server]]
+id = "scp_2"
+host = "dicom.example.org"
+port = 2762
+aet = "DCM4CHEE_TLS"
+calling_aet = "PACS_TLS"
+tls_enabled = true
+ca_file = "/path/to/ca-cert.pem"
+verify_peer = true
+server_hostname = "dicom.example.org"
+
+[[upload]]
+dicom_folder = "/path/to/dicom-folder-for-two-scps"
+scp = ["scp_1", "scp_2"]
+
+[[upload]]
+dicom_folder = "/path/to/dicom-folder"
+filter = { PatientID = "XXXX" }
+
+[[upload]]
+dicom_folder = "/path/to/dicom-folder-with-toml-filter"
+scp = "scp_2"
+
+[upload.filter]
+StudyInstanceUID = "1.2.3.4"

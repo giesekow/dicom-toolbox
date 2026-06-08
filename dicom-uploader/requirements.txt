@@ -1,0 +1,7 @@
+pydicom
+pynetdicom
+nested-property
+pylibjpeg
+pylibjpeg-libjpeg
+nuitka
+tomli; python_version < "3.11"
