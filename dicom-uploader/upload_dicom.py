@@ -16,6 +16,31 @@ from pydicom.sequence import Sequence
 from pydicom.uid import ExplicitVRLittleEndian, ImplicitVRLittleEndian, UID, JPEG2000Lossless, JPEGLosslessSV1
 from pynetdicom import AE, StoragePresentationContexts, DEFAULT_TRANSFER_SYNTAXES
 
+try:  # pragma: no cover - optional codec modules; imported to help compiled builds include them
+    import pydicom.encoders.gdcm  # noqa: F401
+except ImportError:
+    pass
+
+try:  # pragma: no cover - optional codec modules; imported to help compiled builds include them
+    import pydicom.encoders.pylibjpeg  # noqa: F401
+except ImportError:
+    pass
+
+try:  # pragma: no cover - optional codec modules; imported to help compiled builds include them
+    import pydicom.encoders.native  # noqa: F401
+except ImportError:
+    pass
+
+try:  # pragma: no cover - optional pixel handlers; imported to help compiled builds include them
+    import pydicom.pixel_data_handlers.gdcm_handler  # noqa: F401
+except ImportError:
+    pass
+
+try:  # pragma: no cover - optional pixel handlers; imported to help compiled builds include them
+    import pydicom.pixel_data_handlers.pylibjpeg_handler  # noqa: F401
+except ImportError:
+    pass
+
 try:
     import tomllib
 except ModuleNotFoundError:  # pragma: no cover - Python < 3.11 fallback

@@ -13,6 +13,11 @@ python -m nuitka \
   --output-dir="$OUTPUT_DIR" \
   --remove-output \
   --follow-imports \
+  --include-module=pydicom.encoders.gdcm \
+  --include-module=pydicom.encoders.pylibjpeg \
+  --include-module=pydicom.encoders.native \
+  --include-module=pydicom.pixel_data_handlers.gdcm_handler \
+  --include-module=pydicom.pixel_data_handlers.pylibjpeg_handler \
   "$SCRIPT_DIR/upload_dicom.py"
 
 echo "Build complete: $OUTPUT_DIR"
